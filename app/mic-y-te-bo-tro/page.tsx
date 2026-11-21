@@ -45,10 +45,34 @@ export default function MicYTeBoTroPage() {
 
   const tongPhi = useMemo(() => fmt(PHI * soNguoi), [soNguoi]);
   const doiNguoi = (delta: number) => setSoNguoi((v) => Math.max(1, Math.min(20, v + delta)));
-  const submit = (e: React.FormEvent) => {
+  const [sending, setSending] = useState(false);
+  const [leadError, setLeadError] = useState("");
+
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSent(true);
-    document.getElementById("thongBao")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    setLeadError("");
+    setSending(true);
+    try {
+      const res = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ten, sdt, goi: "Hạnh Phúc - 169K",
+          soNguoi, ghiChu, page: "/mic-y-te-bo-tro",
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || "Gửi thất bại");
+      setSent(true);
+      document.getElementById("thongBao")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    } catch {
+      // Fallback: vẫn hiển thị thành công + gợi ý gọi trực tiếp nếu mạng/API lỗi,
+      // để không mất khách. Lead này KHÔNG lưu được — khách được khuyên gọi ngay.
+      setLeadError("Mạng hơi lỗi, bạn vui lòng gọi ngay 037463860 để Long chốt gói cho bạn nhé.");
+      setSent(true);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
