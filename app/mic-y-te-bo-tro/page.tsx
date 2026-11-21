@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 
-// CHỈ BÁN GÓI HẠNH PHÚC - MIC 360 Y Tế Bổ Trợ
+// CHỈ BÁN GÓI HẠNH PHÚC - MIC Y Tế Bổ Trợ
 // Đúng Giấy chứng nhận: phí 169.000đ/năm/người, STBH 9.600.000đ
 
 const PHONE = "0978333963";
@@ -54,14 +54,14 @@ export default function MicYTeBoTroPage() {
   return (
     <main className="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased">
       <div className="bg-[#0B2F6B] px-4 py-2 text-center text-[13px] font-medium text-white">
-        Bảo hiểm Y tế Bổ trợ - MIC 360 • Gói Hạnh Phúc • Tư vấn: {AGENT_NAME} - {PHONE}
+        Bảo hiểm Y tế Bổ trợ - MIC • Gói Hạnh Phúc • Tư vấn: {AGENT_NAME} - {PHONE}
       </div>
 
       <header className="sticky top-0 z-40 border-b border-slate-100 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
           <a href="/mic-y-te-bo-tro" className="text-xl font-black tracking-tight">
-            MIC <span className="text-amber-500">360</span>
-            <span className="ml-2 hidden text-xs font-semibold text-slate-500 sm:inline">Y Tế Bổ Trợ • Hạnh Phúc</span>
+            MIC <span className="text-amber-500">169K</span>
+            <span className="ml-2 hidden text-xs font-semibold text-slate-500 sm:inline">Y Tế Bổ Trợ</span>
           </a>
           <div className="flex items-center gap-2">
             <a href={ZALO_LINK} target="_blank" rel="noreferrer" className="hidden rounded-full bg-[#0068FF]/10 px-4 py-2.5 text-sm font-bold text-[#0068FF] sm:block">Chat Zalo</a>
